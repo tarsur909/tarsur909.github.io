@@ -47,7 +47,7 @@ function PaperCard({ p }) {
         <h3 className="pub-title">{p.title}</h3>
         <Authors authors={p.authors} />
         <p className="pub-venue">
-          <em>{p.venue}</em>
+          <em className={p.review ? 'venue-review' : undefined}>{p.venue}</em>
           <StatusFlag status={p.status} />
         </p>
         <div className="pub-links">

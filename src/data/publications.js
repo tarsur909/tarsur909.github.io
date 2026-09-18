@@ -3,6 +3,27 @@
 // flag before the title. `thumb` is null for entries that use a text placeholder.
 export const publications = [
   {
+    title: 'Block Parallelism for Efficient Distributed Long-Context Diffusion Language Model Training',
+    authors: [
+      { name: 'Tarun Suresh', me: true, eq: true },
+      { name: 'Pranshu Chaturvedi', eq: true },
+      { name: 'Hangoo Kang', eq: true },
+      { name: 'Parth Shroff' },
+      { name: 'Ishan S. Khare' },
+      { name: 'Hermann Kumbong' },
+      { name: 'Azalia Mirhoseini' },
+    ],
+    venue: 'Under Review',
+    review: true,
+    thumb: '/images/block-parallelism.png',
+    placeholder: 'Block Parallelism',
+    links: [
+      { label: 'pdf', href: 'https://arxiv.org/pdf/2609.19242' },
+      { label: 'website', href: 'https://scalingintelligence.stanford.edu/Turbo-dLLM/' },
+      { label: 'code', href: 'https://github.com/ScalingIntelligence/Turbo-dLLM' },
+    ],
+  },
+  {
     title: 'TRACE: Capability-Targeted Agentic Training',
     authors: [
       { name: 'Hangoo Kang', eq: true },
@@ -15,7 +36,7 @@ export const publications = [
     thumb: '/images/trace.png',
     placeholder: 'TRACE',
     links: [
-      { label: 'pdf', href: '/images/trace.pdf' },
+      { label: 'pdf', href: 'https://arxiv.org/pdf/2604.05336' },
       { label: 'blog', href: 'https://scalingintelligence.stanford.edu/blogs/trace/' },
       { label: 'code', href: 'https://github.com/ScalingIntelligence/TRACE' },
     ],
