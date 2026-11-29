@@ -242,10 +242,7 @@ section { scroll-margin-top: 32px; }
 .pub-list { display: flex; flex-direction: column; }
 .pub-card {
   position: relative;
-  display: grid;
-  grid-template-columns: 142px 1fr;
-  gap: 24px;
-  padding: 24px 0;
+  padding: 22px 0;
   border-bottom: 1px solid var(--border);
 }
 .pub-card:last-child { border-bottom: none; }
@@ -261,48 +258,6 @@ section { scroll-margin-top: 32px; }
 }
 .pub-card:hover::before { opacity: 1; }
 
-.pub-thumb {
-  position: relative;
-  width: 142px;
-  height: 98px;
-  border-radius: 10px;
-  overflow: hidden;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 14px -10px var(--shadow-strong);
-  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
-}
-.pub-card:hover .pub-thumb {
-  transform: translateY(-3px);
-  border-color: var(--border-strong);
-  box-shadow: 0 12px 26px -14px var(--shadow-strong);
-}
-.pub-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
-.pub-card:hover .pub-thumb img { transform: scale(1.06); }
-.pub-thumb-placeholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px;
-  text-align: center;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 1.25;
-  letter-spacing: 0.02em;
-  color: #fff;
-  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
-}
 
 .pub-body {
   position: relative;
@@ -363,6 +318,78 @@ section { scroll-margin-top: 32px; }
   box-shadow: 0 3px 11px -3px var(--gold);
 }
 
+/* Impact strips — adoptions, press, downloads */
+.impact { display: flex; flex-direction: column; gap: 7px; margin-top: 2px; }
+.impact-row { display: flex; align-items: flex-start; gap: 10px; }
+.impact-label {
+  flex: none;
+  width: 84px;
+  line-height: 28px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.impact-items { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.impact-chip,
+.impact-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 11px 0 4px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text-2);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+.impact-chip.is-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -10px var(--accent);
+}
+/* Logos sit on a white tile so brand colors read correctly in both themes */
+.impact-logo {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+.impact-logo img { width: 14px; height: 14px; object-fit: contain; display: block; }
+.impact-chip.wordmark { padding: 0 3px; }
+.impact-chip.wordmark .impact-logo { width: auto; height: 22px; padding: 0 9px; border-radius: 999px; }
+.impact-chip.wordmark .impact-logo img { width: auto; height: 21px; }
+.impact-note {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-3);
+  padding-left: 7px;
+  border-left: 1px solid var(--border-strong);
+}
+.impact-stat {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: transparent;
+  font-weight: 500;
+}
+.impact-stat.is-link:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: 0 6px 14px -10px var(--accent); }
+.impact-stat strong { font-family: var(--font-display); font-size: 14px; font-weight: 700; margin-right: -3px; }
+
 .pub-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 5px; }
 .pub-link {
   font-size: 12.5px;
@@ -374,6 +401,17 @@ section { scroll-margin-top: 32px; }
   transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 .pub-link:hover { background: var(--accent); color: var(--text-on-accent); border-color: var(--accent); }
+.pub-link { display: inline-flex; align-items: center; gap: 7px; }
+.pub-link-logo { width: 15px; height: 15px; object-fit: contain; margin-right: -2px; }
+.pub-link-note {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-3);
+  padding-left: 7px;
+  border-left: 1px solid var(--border-strong);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.pub-link:hover .pub-link-note { color: inherit; border-color: currentColor; }
 
 .pub-note { margin-top: 20px; font-size: 12.5px; color: var(--text-faint); }
 .pub-note-top { margin: -10px 0 18px; }
@@ -460,10 +498,9 @@ section { scroll-margin-top: 32px; }
   .intro-head { flex-direction: column; align-items: flex-start; gap: 18px; }
   .avatar { width: 92px; height: 92px; }
   .name { font-size: 33px; }
-  .pub-card { grid-template-columns: 1fr; gap: 14px; }
+  .impact-row { flex-direction: column; gap: 4px; }
+  .impact-label { width: auto; line-height: 1.4; }
   .pub-card::before,
   .talk-item::before { inset: 4px -14px; }
-  .pub-thumb { width: 100%; height: 158px; }
-  .pub-thumb-placeholder { font-size: 20px; }
   .intro-note { font-size: 14px; }
 }

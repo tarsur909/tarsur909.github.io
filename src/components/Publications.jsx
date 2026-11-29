@@ -33,30 +33,113 @@ function Authors({ authors }) {
   )
 }
 
+function Venues({ p }) {
+  const venues = p.venues ?? (p.venue ? [p.review ? { label: p.venue, review: true } : p.venue] : [])
+  if (venues.length === 0 && !p.status) return null
+  return (
+    <p className="pub-venue">
+      {venues.map((v) => {
+        const label = typeof v === 'string' ? v : v.label
+        return (
+          <em key={label} className={v.review ? 'venue-review' : undefined}>
+            {label}
+          </em>
+        )
+      })}
+      <StatusFlag status={p.status} />
+    </p>
+  )
+}
+
+// A single logo chip. Wordmark logos (which already spell the name) render
+// without a text label; everything else shows logo + name (+ optional note).
+function LogoChip({ name, logo, href, note, wordmark }) {
+  const Tag = href ? 'a' : 'span'
+  const linkProps = href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {}
+  return (
+    <Tag className={`impact-chip${wordmark ? ' wordmark' : ''}${href ? ' is-link' : ''}`} {...linkProps}>
+      <span className="impact-logo">
+        <img src={logo} alt={wordmark ? name : ''} loading="lazy" />
+      </span>
+      {!wordmark && <span className="impact-name">{name}</span>}
+      {note && <span className="impact-note">{note}</span>}
+    </Tag>
+  )
+}
+
+function ImpactRow({ label, children }) {
+  return (
+    <div className="impact-row">
+      <span className="impact-label">{label}</span>
+      <div className="impact-items">{children}</div>
+    </div>
+  )
+}
+
+function ImpactRows({ p }) {
+  if (!p.adoptions && !p.featured && !p.downloads) return null
+  return (
+    <div className="impact">
+      {p.downloads && (
+        <ImpactRow label="Downloads">
+          <span className="impact-stat">
+            <span className="impact-logo">
+              <img src="/images/logos/huggingface.svg" alt="" loading="lazy" />
+            </span>
+            <strong>{p.downloads.total}</strong> model downloads
+          </span>
+          {p.downloads.datasets && (
+            <a
+              className="impact-stat is-link"
+              href={p.downloads.datasets.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="impact-logo">
+                <img src="/images/logos/huggingface.svg" alt="" loading="lazy" />
+              </span>
+              <strong>{p.downloads.datasets.total}</strong> dataset downloads
+            </a>
+          )}
+        </ImpactRow>
+      )}
+      {p.adoptions && (
+        <ImpactRow label="Used by">
+          {p.adoptions.map((a) => (
+            <LogoChip key={a.name} {...a} />
+          ))}
+        </ImpactRow>
+      )}
+      {p.featured && (
+        <ImpactRow label="Featured in">
+          {p.featured.map((f) => (
+            <LogoChip key={f.name} {...f} />
+          ))}
+        </ImpactRow>
+      )}
+    </div>
+  )
+}
+
 function PaperCard({ p }) {
   return (
     <article className="pub-card">
-      <div className="pub-thumb">
-        {p.thumb ? (
-          <img src={p.thumb} alt={p.title} loading="lazy" />
-        ) : (
-          <span className="pub-thumb-placeholder">{p.placeholder}</span>
-        )}
-      </div>
       <div className="pub-body">
         <h3 className="pub-title">{p.title}</h3>
         <Authors authors={p.authors} />
-        <p className="pub-venue">
-          <em className={p.review ? 'venue-review' : undefined}>{p.venue}</em>
-          <StatusFlag status={p.status} />
-        </p>
-        <div className="pub-links">
-          {p.links.map((l) => (
-            <a className="pub-link" key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
-              {l.label}
-            </a>
-          ))}
-        </div>
+        <Venues p={p} />
+        <ImpactRows p={p} />
+        {p.links.length > 0 && (
+          <div className="pub-links">
+            {p.links.map((l) => (
+              <a className="pub-link" key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
+                {l.logo && <img className="pub-link-logo" src={l.logo} alt="" loading="lazy" />}
+                {l.label}
+                {l.note && <span className="pub-link-note">{l.note}</span>}
+              </a>
+            ))}
+          </div>
+        )}
       </div>
     </article>
   )

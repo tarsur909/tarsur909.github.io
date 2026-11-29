@@ -43,8 +43,7 @@ export default function Intro() {
           <a href="https://scalingintelligence.stanford.edu/" target="_blank" rel="noopener noreferrer">
             Scaling Intelligence Lab
           </a>
-          , where I work on topics such as efficient distributed long-context training and inference
-          systems and agentic self-improvement. My research is supported by the{' '}
+          . My research is supported by the{' '}
           <a href="https://www.nsfgrfp.org/" target="_blank" rel="noopener noreferrer">
             <strong>NSF Graduate Research Fellowship</strong>
           </a>{' '}
@@ -59,8 +58,10 @@ export default function Intro() {
           .
         </p>
         <p>
-          My work lies at the intersection of <strong>machine learning and systems</strong>,
-          spanning agents, self-improvement, post-training, inference, data, and evals. It has
+          My work lies at the intersection of{' '}
+          <strong>machine learning, formal methods, and systems</strong>, with the goal of building
+          AI systems that are provably correct, efficient, and reliable, spanning
+          training, inference, post-training, agents, self-improvement, data, and evaluation. It has
           introduced a new distributed parallelism strategy for training long-context diffusion LLMs
           and speculative decoding (
           <a href="https://scalingintelligence.stanford.edu/Turbo-dLLM/" target="_blank" rel="noopener noreferrer">
@@ -79,8 +80,8 @@ export default function Intro() {
           <a href="https://openreview.net/pdf?id=wKs9fHYxCV" target="_blank" rel="noopener noreferrer">
             <strong>CRANE</strong>
           </a>
-          ); and verification for LLM systems (
-          <a href="https://arxiv.org/pdf/2512.05439" target="_blank" rel="noopener noreferrer">
+          ); and formal verification for LLM systems (
+          <a href="https://arxiv.org/pdf/2512.05439v2" target="_blank" rel="noopener noreferrer">
             <strong>BEAVER</strong>
           </a>
           ).
@@ -119,7 +120,7 @@ export default function Intro() {
 
       <p className="intro-note">
         <span className="intro-note-dot" aria-hidden="true" />I will be attending{' '}
-        <strong>COLM 2026</strong> in San Francisco, California.
+        <strong>NeurIPS 2026</strong> in Sydney, Australia.
       </p>
     </header>
   )
